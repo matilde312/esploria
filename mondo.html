@@ -443,7 +443,7 @@ const places = {
       "DIETRO QUESTE PORTE TI ASPETTANO " +
       "GIOCHI, MISTERI E PROVE " +
       "SORPRENDENTI. " +
-      "PRESTO POTRAI METTERTI ALLA PROVA!"
+      "ENTRA E COMINCIA LA TUA AVVENTURA!"
   },
 
   profilo: {
@@ -508,6 +508,11 @@ document.querySelectorAll("button.place").forEach(button => {
 
     if (button.id === "borgo") {
       window.location.href = "borgo.html";
+      return;
+    }
+
+    if (button.id === "sfide") {
+      window.location.href = "padiglione.html" + (new URLSearchParams(location.search).get("modalita") === "ospite" ? "?modalita=ospite" : "");
       return;
     }
 

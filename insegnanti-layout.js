@@ -16,7 +16,7 @@ const footer=make('div',undefined,'workspaceNavFooter');const back=document.quer
 // La classe resta visibile anche mentre si cambia sezione.
 const oldClass=$('classPanel'),classBar=make('section',undefined,'workspaceClass');classBar.id='classPanel';classBar.setAttribute('aria-label','Classe attualmente visualizzata');
 const classLabel=make('label','Classe');classLabel.htmlFor='classFilter';const classChoice=make('div',undefined,'workspaceClassChoice');classChoice.append(classLabel,$('classFilter'));const classInfo=make('div',undefined,'workspaceClassInfo');classInfo.append(make('span','Bambini e progressi seguono questa scelta','classScope'),$('classSummary'));
-const help=make('details',undefined,'workspaceClassHelp');help.append(make('summary','Informazioni sulle classi'),$('classHint'),$('classDescription'));classBar.append(classChoice,classInfo,help);oldClass.remove();content.append(classBar);
+const help=make('details',undefined,'workspaceClassHelp');help.append(make('summary','Informazioni sulle classi'),$('classHint'),$('classDescription'));classBar.append(classChoice,classInfo,help,$('classManager'));oldClass.remove();content.append(classBar);
 const notice=$('teacherRoleNote');content.append(notice);
 views.progressi.append($('borgoStats'),$('portoStats'),$('grammarStats'));
 views.bambini.append($('profilesPanel'),$('codeCreationPanel'),$('codeCard'),$('manualBadgePanel'));

@@ -48,7 +48,9 @@ async function request(path, body, accessToken) {
     if (accessToken && response.status === 401) { clearSession(); throw new Error('La sessione è scaduta. Accedi di nuovo.'); }
     if (response.status === 403 || data?.code === '42501') throw new Error('Questo account non è autorizzato oppure il profilo non è disponibile.');
     const messages = {
-      CLASSE_NON_VALIDA:'SCEGLI A, B, C O PROVA.',
+      CLASSE_NON_VALIDA:'SCEGLI UNA DELLE CLASSI DISPONIBILI.',
+      NOME_CLASSE_NON_VALIDO:'USA DA 1 A 40 CARATTERI: LETTERE, NUMERI, SPAZI, PUNTO O TRATTINO. ABC E DA_ASSEGNARE SONO RISERVATI.',
+      CLASSE_CAMBIATA:'LA CLASSE È CAMBIATA. AGGIORNA L’ELENCO E CONTROLLA I CONTEGGI PRIMA DI ELIMINARLA.',
       PROFILO_NON_AUTORIZZATO:'QUESTO PROFILO NON È DISPONIBILE NELLA CLASSE SELEZIONATA.',
       NOME_NON_VALIDO:'SCRIVI UN NOME DI MASSIMO 80 CARATTERI.',
       CONFERMA_ELIMINAZIONE_NON_VALIDA:'La conferma non corrisponde al profilo da eliminare.',

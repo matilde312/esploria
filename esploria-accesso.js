@@ -22,7 +22,10 @@ window.EsploriaAccesso = (() => {
   }
 
   function cancellaSessione() {
-    try { sessionStorage.removeItem(sessionKey); } catch (_) {}
+    let old=null;
+    try { old=JSON.parse(sessionStorage.getItem('esploria-coppia-v1')||'null'); } catch (_) {}
+    try { if(old?.codice&&old.codice===sessionStorage.getItem(sessionKey))rpc('esploria_coppia_esci',{p_codice:old.codice}).catch(()=>{}); } catch (_) {}
+    try { sessionStorage.removeItem(sessionKey);sessionStorage.removeItem('esploria-coppia-v1'); } catch (_) {}
   }
 
   async function rpc(name, args) {
@@ -46,6 +49,8 @@ window.EsploriaAccesso = (() => {
       if (data?.message === 'SCELTA_NON_VALIDA') {
         throw new Error('SCEGLI IL COMPAGNO E UN NOME DA 1 A 20 CARATTERI.');
       }
+      const pairErrors={COPPIA_STESSA_CLASSE:'PER GIOCARE IN COPPIA SERVONO DUE CODICI DELLA STESSA CLASSE.',SERVONO_DUE_CODICI_PERSONALI_DIVERSI:'INSERITE DUE CODICI PERSONALI DIVERSI.',COPPIA_NON_PIU_DISPONIBILE:'LA COPPIA NON È PIÙ DISPONIBILE. TORNATE ALL’ACCESSO.',SESSIONE_NON_VALIDA:'TORNATE ALL’ACCESSO E RIPROVATE CON I DUE CODICI.'};
+      if(pairErrors[data?.message])throw Error(pairErrors[data.message]);
       throw new Error('L’ACCESSO NON È DISPONIBILE. CHIEDI ALL’INSEGNANTE DI CONTROLLARE IL COLLEGAMENTO.');
     }
     return data;
@@ -97,5 +102,16 @@ window.EsploriaAccesso = (() => {
     return profile;
   }
 
-  return {entra, carica, scegli, cancellaSessione, normalizza};
+
+  async function entraCoppia(first,second,token) {
+    const a=normalizza(first),b=normalizza(second);
+    if(!/^[A-Z0-9]{10,32}$/.test(a)||!/^[A-Z0-9]{10,32}$/.test(b))throw Error('INSERITE I DUE CODICI COMPLETI.');
+    if(a===b)throw Error('SERVONO I CODICI DI DUE BAMBINI DIVERSI.');
+    const result=await rpc('esploria_coppia_apri',{p_codice_1:a,p_codice_2:b,p_token:token});
+    if(codiceSessione()!==result.codice)cancellaSessione();
+    try{sessionStorage.setItem(sessionKey,result.codice);sessionStorage.setItem('esploria-coppia-v1',JSON.stringify({codice:result.codice,...result.profilo.coppia}));}
+    catch(_){cancellaSessione();rpc('esploria_coppia_esci',{p_codice:result.codice}).catch(()=>{});throw Error('IL BROWSER NON CONSERVA LA SESSIONE. CHIEDETE AIUTO ALL’INSEGNANTE.');}
+    aggiornaCompagno(result.profilo);return result.profilo;
+  }
+  return {entra, entraCoppia, carica, scegli, cancellaSessione, normalizza};
 })();

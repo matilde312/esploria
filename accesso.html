@@ -179,6 +179,8 @@ body {
 .card button:disabled {opacity:.6; cursor:wait;}
 #close {background:#486a63;}
 #codeInput:focus-visible, .card button:focus-visible {outline:3px solid #243d4b; outline-offset:3px;}
+/* Le illustrazioni e le scritte delle due scelte originali sono riutilizzate senza rigenerarle. */
+#landscape{position:relative;z-index:1;clip-path:inset(0 0 54% 0);pointer-events:none}.accessRepair,.originalPiece{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}.accessRepair{z-index:0}.originalPiece{z-index:1}.originalBottom{clip-path:inset(79% 0 0 0)}.originalLeft{clip-path:inset(46% 86% 21% 0)}.originalRight{clip-path:inset(46% 0 21% 85%)}.hotspot{z-index:3}.choiceRow{position:absolute;left:4%;top:49%;width:92%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2%;z-index:3}#codeAccess,#guestAccess,#pairAccess{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1.88;display:block;padding:0;border:0;border-radius:12% / 22%;overflow:hidden;background:transparent;cursor:pointer;text-decoration:none;box-shadow:none}#codeAccess img,#guestAccess img{position:absolute;width:298%;height:auto;max-width:none;top:-154.2%;pointer-events:none}#codeAccess img{left:-46.5%}#guestAccess img{left:-152%}#pairAccess img{position:absolute;width:105%;height:115%;max-width:none;left:-2.5%;top:-6%;pointer-events:none}#codeAccess:hover,#guestAccess:hover,#pairAccess:hover{filter:brightness(1.04)}#codeAccess:focus-visible,#guestAccess:focus-visible,#pairAccess:focus-visible{outline:4px solid #fff;outline-offset:4px}
 </style>
 </head>
 
@@ -197,6 +199,10 @@ body {
       draggable="false"
     >
 
+    <img class="accessRepair" src="accesso-paesaggio-riparo.png" alt="" aria-hidden="true" draggable="false">
+    <img class="originalPiece originalBottom" src="sfondo-accesso.png" alt="" aria-hidden="true" draggable="false">
+    <img class="originalPiece originalLeft" src="sfondo-accesso.png" alt="" aria-hidden="true" draggable="false">
+    <img class="originalPiece originalRight" src="sfondo-accesso.png" alt="" aria-hidden="true" draggable="false">
     <!-- TORNA INDIETRO -->
 
     <a
@@ -206,23 +212,11 @@ body {
       aria-label="TORNA ALLA HOMEPAGE"
     ></a>
 
-    <!-- HO UN CODICE -->
-
-    <button
-      id="codeAccess"
-      class="hotspot"
-      type="button"
-      aria-label="HO UN CODICE"
-    ></button>
-
-    <!-- GIOCA COME OSPITE -->
-
-    <a
-      id="guestAccess"
-      class="hotspot"
-      href="mondo.html?modalita=ospite"
-      aria-label="GIOCA COME OSPITE"
-    ></a>
+    <div class="choiceRow" aria-label="SCEGLI COME GIOCARE">
+      <button id="codeAccess" type="button" aria-label="HO UN CODICE"><img src="sfondo-accesso.png" alt="" draggable="false"></button>
+      <a id="guestAccess" href="mondo.html?modalita=ospite" aria-label="GIOCA COME OSPITE"><img src="sfondo-accesso.png" alt="" draggable="false"></a>
+      <a id="pairAccess" href="coppia.html" aria-label="GIOCA IN COPPIA"><img src="accesso-pulsante-coppia.png" alt="" draggable="false"></a>
+    </div>
 
   </div>
 
@@ -261,7 +255,7 @@ body {
 
 </div>
 
-<script src="esploria-accesso.js?v=codici-scelti-1"></script>
+<script src="esploria-accesso.js?v=coppie-1"></script>
 <script>
 
 const viewport = document.getElementById("viewport");

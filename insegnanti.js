@@ -24,6 +24,7 @@ function clearSession() {
   closeStatistics();closePortoStatistics();closeGrammarStatistics();closeNameEditor();resetTeamAccess();
   document.querySelectorAll('details.discipline').forEach(section=>{section.open=false;});
   profilesGeneration++;appliedClass='A'; el('classSummary').textContent='';el('classHint').textContent='';el('classFilter').value='A';
+  if(typeof closeTeacherCode==='function')closeTeacherCode(true);
   token = null; currentCode = ''; currentProfileId = null; activeProfiles = [];
   closeDeleteDialog();
   resetBadgeImage();
@@ -58,6 +59,7 @@ async function request(path, body, accessToken) {
       DISTINTIVO_GIA_PRESENTE:'Questo profilo ha già un distintivo con lo stesso nome.',
       DISTINTIVO_NON_VALIDO:'Controlla il nome, il messaggio e il simbolo del distintivo.',
       IMMAGINE_NON_VALIDA:'L’immagine non è valida. Scegli un altro file PNG, JPG o WEBP.',
+      CODICE_NON_CORRISPONDENTE:'Il codice inserito non appartiene a questo bambino. Controlla il codice e il profilo selezionato.',
       CODICE_GIA_USATO:'Questo codice è già usato. Scegliete un’altra combinazione.',
       FORMATO_CODICE_NON_VALIDO:'Usa da 10 a 32 lettere e numeri, con almeno una lettera e un numero. Spazi e trattini non contano.'
     };
@@ -76,6 +78,7 @@ async function request(path, body, accessToken) {
 async function loadProfiles() {
   const access=token,generation=++profilesGeneration;
   const allProfiles = await request('/rest/v1/rpc/esploria_profili_con_classi',{},access);
+  const teacherCodes = await loadTeacherCodes(access);
   if(token!==access||generation!==profilesGeneration)return;
   updateClassSummary(allProfiles);
   const profiles=allProfiles.filter(inSelectedClass);
@@ -104,6 +107,7 @@ async function loadProfiles() {
     statsButton.textContent='Matematica';portoButton.textContent='Inglese';grammarButton.textContent='Italiano';
     actions.append(statsButton,portoButton,grammarButton);
     li.append(title,detail,actions);
+    appendTeacherCode(li,profile,teacherCodes);
     if(!collaborator()){const management=document.createElement('details');management.className='profileManagement';const summary=document.createElement('summary');summary.textContent='Gestisci profilo';const tools=document.createElement('div');tools.className='profileActions';tools.append(nameButton,toggle,remove);management.append(summary,classAssignmentControl(profile),tools);li.append(management);}
     el('profiles').append(li);
     if (profile.attivo) {

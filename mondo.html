@@ -246,12 +246,41 @@ button {
   outline: 3px solid #26394b;
   outline-offset: 3px;
 }
+
+/* Navigazione sempre visibile e risalto dei luoghi. */
+@font-face{font-family:'Patrick Hand';src:url('angoli-patrick-hand.ttf');font-display:swap}
+#scene{background:#f9f0db}
+#mapImage{filter:blur(2.2px) saturate(1.03);opacity:1}
+#mapHighlights{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:saturate(1.22) brightness(1.045) contrast(1.06);mask-image:var(--luoghi);-webkit-mask-image:var(--luoghi);--luoghi:
+radial-gradient(ellipse 26% 13% at 50% 10%,#000 72%,transparent 100%),
+radial-gradient(ellipse 8% 13% at 16.5% 30%,#000 65%,transparent 100%),
+radial-gradient(ellipse 8% 11% at 34.5% 30%,#000 65%,transparent 100%),
+radial-gradient(ellipse 10% 13% at 53.5% 30%,#000 65%,transparent 100%),
+radial-gradient(ellipse 8% 13% at 68% 31%,#000 65%,transparent 100%),
+radial-gradient(ellipse 9% 12% at 90% 29%,#000 65%,transparent 100%),
+radial-gradient(ellipse 10% 13% at 16% 53%,#000 65%,transparent 100%),
+radial-gradient(ellipse 9% 12% at 36.5% 53.5%,#000 65%,transparent 100%),
+radial-gradient(ellipse 9% 12% at 59% 54.5%,#000 65%,transparent 100%),
+radial-gradient(ellipse 10% 13% at 87.5% 54%,#000 65%,transparent 100%),
+radial-gradient(ellipse 12% 14% at 50.5% 76%,#000 65%,transparent 100%),
+radial-gradient(ellipse 10% 13% at 76% 75%,#000 65%,transparent 100%),
+radial-gradient(ellipse 9% 11% at 77% 12%,#000 65%,transparent 100%),
+radial-gradient(ellipse 6% 8% at 95% 7%,#000 75%,transparent 100%)}
+.place{transition:box-shadow .18s}
+.place:hover,.place:focus-visible{box-shadow:0 0 22px 7px #fff2bca0,inset 0 0 16px #fff1b53b}
+#backToAccess{position:fixed;z-index:10;top:18px;left:18px;display:flex;align-items:center;gap:12px;padding:12px 21px;border:2px solid #a47b48;border-radius:20px;background:linear-gradient(135deg,#fff5df,#f6deb6);color:#18374f;box-shadow:inset 0 0 0 3px #fff8e5,0 4px 0 #86623e,0 7px 12px #18374f33;font:clamp(20px,2.1vw,30px)/1.05 'Patrick Hand',cursive;text-decoration:none}
+#backToAccess span{font-size:1.6em}#backToAccess:focus-visible{outline:3px solid #153b58;outline-offset:5px}
+@media(max-width:600px){#backToAccess{top:10px;left:10px;padding:9px 13px;font-size:19px}}
+@media(prefers-reduced-motion:reduce){.place{transition:none}}
+
 </style>
 </head>
 
 <body>
 <script src="coppia-sessione.js?v=1"></script>
 
+
+<a id="backToAccess" href="accesso.html"><span aria-hidden="true">←</span> TORNA INDIETRO</a>
 
 <!-- MAPPA DI ESPLORIA -->
 
@@ -264,6 +293,8 @@ button {
       alt="MAPPA DEL MONDO DI ESPLORIA"
       draggable="false"
     >
+
+    <img id="mapHighlights" src="mondo-esploria.png" alt="" aria-hidden="true" draggable="false">
 
     <button class="place" id="biblioteca"
       aria-label="BIBLIOTECA DELLE STORIE"></button>

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -45,14 +44,15 @@ button, input {
 
 #scene {
   position: relative;
-  width: max(100vw, 177.68dvh);
-  aspect-ratio: 1672 / 941;
+  width: max(100vw, 177.59dvh);
+  aspect-ratio: 1648 / 928;
 }
 
 #landscape {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  object-fit: contain;
   user-select: none;
   -webkit-user-drag: none;
 }
@@ -76,10 +76,10 @@ button, input {
 
 #back {
   z-index: 5;
-  left: 3%;
-  top: 2%;
-  width: 17%;
-  height: 12%;
+  left: 1.8%;
+  top: 5.5%;
+  width: 14.5%;
+  height: 9.5%;
   border-radius: 20px;
 }
 
@@ -163,8 +163,7 @@ button, input {
   border-radius: 30px;
 }
 
-/* CAMPO DEL NOME:
-   TRASPARENTE, FONT PATRICK HAND */
+/* CAMPO DEL NOME */
 
 #nameInput {
   position: absolute;
@@ -242,12 +241,13 @@ button, input {
     padding: 0 3px;
   }
 }
+
 </style>
 </head>
 
 <body>
-<script src="coppia-sessione.js?v=1"></script>
 
+<script src="coppia-sessione.js?v=1"></script>
 
 <!-- GALLERIA DEI 28 ANIMALI -->
 
@@ -256,7 +256,7 @@ button, input {
 
     <img
       id="landscape"
-      src="compagni-esploria.png"
+      src="compagni-esploria.png?v=2"
       alt="SCEGLI IL TUO COMPAGNO TRA 28 ANIMALI"
       draggable="false"
     >
@@ -360,6 +360,7 @@ button, input {
 </div>
 
 <script src="esploria-accesso.js?v=coppie-1"></script>
+
 <script>
 
 /* ELENCO DEI 28 COMPAGNI */
@@ -413,56 +414,114 @@ const errorMessage = document.getElementById("errorMessage");
 
 let selected = -1;
 let savingCompanion = false;
-const withCode = new URLSearchParams(window.location.search).get("modalita") === "codice";
-const confirmButton = document.getElementById("nameConfirm");
+
+const withCode =
+  new URLSearchParams(window.location.search)
+  .get("modalita") === "codice";
+
+const confirmButton =
+  document.getElementById("nameConfirm");
+
 let companionReady = !withCode;
 
-// Controlla il profilo prima di consentire una nuova scelta.
+/* CONTROLLO DEL PROFILO */
+
 async function prepareCompanion() {
+
   if (!withCode) {
-    if (window.EsploriaAccesso) EsploriaAccesso.cancellaSessione();
+    if (window.EsploriaAccesso) {
+      EsploriaAccesso.cancellaSessione();
+    }
     return;
   }
+
   viewport.inert = true;
+
   const notice = document.createElement("p");
+
   notice.setAttribute("role", "status");
-  Object.assign(notice.style, {position:"fixed", inset:"20px 20px auto", zIndex:"50",
-    padding:"20px", background:"#fff5e2", border:"2px solid #a9855d", borderRadius:"15px"});
+
+  Object.assign(notice.style, {
+    position: "fixed",
+    inset: "20px 20px auto",
+    zIndex: "50",
+    padding: "20px",
+    background: "#fff5e2",
+    border: "2px solid #a9855d",
+    borderRadius: "15px"
+  });
+
   notice.textContent = "APRO LA TUA AVVENTURA…";
+
   document.body.append(notice);
+
   try {
-    if (!window.EsploriaAccesso) throw new Error("IL COLLEGAMENTO NON È PRONTO.");
+
+    if (!window.EsploriaAccesso) {
+      throw new Error("IL COLLEGAMENTO NON È PRONTO.");
+    }
+
     const profile = await EsploriaAccesso.carica();
+
     if (profile.animale && profile.nome_personaggio) {
-      window.location.replace("mondo.html?modalita=codice");
+
+      window.location.replace(
+        "mondo.html?modalita=codice"
+      );
+
       return;
     }
+
     companionReady = true;
     viewport.inert = false;
+
     notice.remove();
+
   } catch (error) {
+
     notice.textContent = error.message + " ";
+
     const back = document.createElement("a");
+
     back.href = "accesso.html";
     back.textContent = "TORNA ALL’ACCESSO";
+
     notice.append(back);
   }
 }
+
 prepareCompanion();
 
-/* POSIZIONI DEI 28 ANIMALI */
+/* NUOVE POSIZIONI DEI 28 ANIMALI */
 
 const centersX = [
-  9.5, 23.1, 36.5, 50, 63.5, 77, 90.5
+  11.4,
+  24.5,
+  37.3,
+  50,
+  62.9,
+  75.8,
+  88.9
 ];
 
-const tops = [15, 39, 59, 79];
-const heights = [23, 19, 19, 20];
+const tops = [
+  21,
+  40.3,
+  58.4,
+  76.4
+];
 
-/* CREA I PULSANTI INVISIBILI
-   SOPRA GLI ANIMALI */
+const heights = [
+  18.1,
+  17.2,
+  17,
+  17.2
+];
+
+/* CREA I PULSANTI INVISIBILI */
 
 companions.forEach((animal, index) => {
+
   const column = index % 7;
   const row = Math.floor(index / 7);
 
@@ -477,23 +536,30 @@ companions.forEach((animal, index) => {
   );
 
   button.style.left =
-    (centersX[column] - 6.5) + "%";
+    (centersX[column] - 6) + "%";
 
-  button.style.top = tops[row] + "%";
-  button.style.width = "13%";
-  button.style.height = heights[row] + "%";
+  button.style.top =
+    tops[row] + "%";
+
+  button.style.width = "12%";
+
+  button.style.height =
+    heights[row] + "%";
 
   button.addEventListener("click", () => {
     showAnimal(index);
   });
 
   animals.appendChild(button);
+
 });
 
 /* APRE LA SCHEDA DELL'ANIMALE */
 
 function showAnimal(index) {
+
   if (!companionReady || savingCompanion) return;
+
   selected = index;
 
   const animal = companions[index];
@@ -524,6 +590,7 @@ document.getElementById("returnAnimals").onclick =
 /* APRE LA SCHERMATA DEL NOME */
 
 function openNameScreen() {
+
   if (selected < 0) return;
 
   cardOverlay.classList.remove("open");
@@ -541,7 +608,9 @@ document.getElementById("chooseCompanion").onclick =
 /* TORNA ALLA SCHEDA DELL'ANIMALE */
 
 function returnToCard() {
+
   if (savingCompanion) return;
+
   nameOverlay.classList.remove("open");
   cardOverlay.classList.add("open");
 
@@ -554,14 +623,25 @@ document.getElementById("nameBack").onclick =
 /* CONFERMA E SALVA IL COMPAGNO */
 
 async function confirmCompanion() {
-  if (selected < 0 || !companionReady || savingCompanion) return;
 
-  const name = nameInput.value.trim().toUpperCase();
+  if (
+    selected < 0 ||
+    !companionReady ||
+    savingCompanion
+  ) return;
+
+  const name =
+    nameInput.value.trim().toUpperCase();
 
   if (!name) {
-    errorMessage.textContent = "SCRIVI PRIMA UN NOME!";
+
+    errorMessage.textContent =
+      "SCRIVI PRIMA UN NOME!";
+
     errorMessage.style.display = "block";
+
     nameInput.focus();
+
     return;
   }
 
@@ -574,33 +654,59 @@ async function confirmCompanion() {
   };
 
   savingCompanion = true;
+
   confirmButton.disabled = true;
   nameInput.disabled = true;
+
   document.getElementById("nameBack").disabled = true;
 
   if (withCode) {
-    errorMessage.textContent = "SALVO IL TUO COMPAGNO…";
+
+    errorMessage.textContent =
+      "SALVO IL TUO COMPAGNO…";
+
     errorMessage.style.display = "block";
+
     try {
+
       await EsploriaAccesso.scegli(selected, name);
-      window.location.href = "mondo.html?modalita=codice";
+
+      window.location.href =
+        "mondo.html?modalita=codice";
+
     } catch (error) {
+
       errorMessage.textContent = error.message;
       errorMessage.style.display = "block";
+
     } finally {
+
       savingCompanion = false;
+
       confirmButton.disabled = false;
       nameInput.disabled = false;
-      document.getElementById("nameBack").disabled = false;
+
+      document.getElementById("nameBack").disabled =
+        false;
     }
+
     return;
   }
 
   try {
-    localStorage.setItem("esploria-compagno-prova", JSON.stringify(companion));
+
+    localStorage.setItem(
+      "esploria-compagno-prova",
+      JSON.stringify(companion)
+    );
+
   } catch (error) {
-    console.warn("SALVATAGGIO LOCALE NON DISPONIBILE");
+
+    console.warn(
+      "SALVATAGGIO LOCALE NON DISPONIBILE"
+    );
   }
+
   window.location.href = "mondo.html";
 }
 
@@ -610,26 +716,61 @@ document.getElementById("nameConfirm").onclick =
 /* CONFERMA ANCHE CON INVIO */
 
 nameInput.addEventListener("keydown", event => {
+
   if (event.key === "Enter") {
     confirmCompanion();
   }
+
 });
 
 /* TORNA INDIETRO CON ESC */
 
 document.addEventListener("keydown", event => {
+
   if (event.key !== "Escape") return;
 
   if (nameOverlay.classList.contains("open")) {
+
     returnToCard();
+
   } else if (cardOverlay.classList.contains("open")) {
+
     closeCard();
+
   }
+
 });
+
+/* ADATTA LA SCENA ALLE PROPORZIONI REALI
+   DELL'IMMAGINE SENZA DEFORMARLA */
+
+const landscape = document.getElementById("landscape");
+
+function fitScene() {
+
+  if (!landscape.naturalWidth || !landscape.naturalHeight) {
+    return;
+  }
+
+  const ratio =
+    landscape.naturalWidth / landscape.naturalHeight;
+
+  scene.style.aspectRatio =
+    landscape.naturalWidth + " / " + landscape.naturalHeight;
+
+  scene.style.width =
+    Math.max(
+      viewport.clientWidth,
+      viewport.clientHeight * ratio
+    ) + "px";
+
+  centerScene();
+}
 
 /* CENTRA LA GALLERIA */
 
 function centerScene() {
+
   viewport.scrollLeft = Math.max(
     0,
     (scene.scrollWidth - viewport.clientWidth) / 2
@@ -641,8 +782,14 @@ function centerScene() {
   );
 }
 
-window.addEventListener("load", centerScene);
-window.addEventListener("resize", centerScene);
+landscape.addEventListener("load", fitScene);
+
+window.addEventListener("load", fitScene);
+window.addEventListener("resize", fitScene);
+
+if (landscape.complete) {
+  fitScene();
+}
 
 </script>
 

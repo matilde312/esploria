@@ -179,12 +179,25 @@ body {
 .card button:disabled {opacity:.6; cursor:wait;}
 #close {background:#486a63;}
 #codeInput:focus-visible, .card button:focus-visible {outline:3px solid #243d4b; outline-offset:3px;}
-/* Riempie il display come la schermata originale: il paesaggio resta esplorabile. */
+/* Paesaggio illustrato: aree cliccabili trasparenti, ancorate alla stessa scena. */
 #viewport{display:block;overflow:auto}
-#scene{width:max(100%,177.78dvh);aspect-ratio:16 / 9;margin:0}
-@media(max-width:600px){#scene{width:max(100%,177.78dvh)}}
-/* Le illustrazioni e le scritte delle due scelte originali sono riutilizzate senza rigenerarle. */
-#landscape{position:relative;z-index:1;clip-path:inset(0 0 54% 0);pointer-events:none}.accessRepair,.originalPiece{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}.accessRepair{z-index:0}.originalPiece{z-index:1}.originalBottom{clip-path:inset(79% 0 0 0)}.originalLeft{clip-path:inset(46% 86% 21% 0)}.originalRight{clip-path:inset(46% 0 21% 85%)}.hotspot{z-index:3}.choiceRow{position:absolute;left:4%;top:49%;width:92%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2%;z-index:3}#codeAccess,#guestAccess,#pairAccess{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1.88;display:block;padding:0;border:0;border-radius:12% / 22%;overflow:hidden;background:transparent;cursor:pointer;text-decoration:none;box-shadow:none}#codeAccess img,#guestAccess img{position:absolute;width:298%;height:auto;max-width:none;top:-154.2%;pointer-events:none}#codeAccess img{left:-46.5%}#guestAccess img{left:-152%}#pairAccess img{position:absolute;width:105%;height:auto;max-width:none;left:-2.5%;top:50%;transform:translateY(-50%);pointer-events:none}#codeAccess:hover,#guestAccess:hover,#pairAccess:hover{filter:brightness(1.04)}#codeAccess:focus-visible,#guestAccess:focus-visible,#pairAccess:focus-visible{outline:4px solid #fff;outline-offset:4px}
+#scene{width:max(100%,177.6833dvh);aspect-ratio:1672 / 941;margin:0}
+@media(max-width:600px){#scene{width:max(100%,177.6833dvh)}}
+#landscape{width:100%;height:100%;object-fit:contain;pointer-events:none}
+#back,#teacherAccess,#codeAccess,#guestAccess,#pairAccess{position:absolute;display:block;background:transparent;border:0;padding:0;z-index:2;text-decoration:none;-webkit-tap-highlight-color:transparent}
+#back{left:2.8%;top:4%;width:16.8%;height:8.9%;border-radius:16px}
+#teacherAccess{left:81.6%;top:4%;width:15.8%;height:9.1%;border-radius:16px}
+#codeAccess,#guestAccess,#pairAccess{top:57%;width:28.2%;height:25%;display:grid;grid-template-columns:46% 54%;align-items:center;isolation:isolate;cursor:pointer;transition:transform .15s;outline-offset:5px}
+#codeAccess{left:5.8%}#guestAccess{left:35.9%}#pairAccess{left:66%}
+.choicePlate{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.choiceArt{display:flex;align-items:center;justify-content:center;height:70%;padding:4% 0 4% 18%;pointer-events:none;min-width:0;min-height:0}
+.choiceArt img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.choiceText{font:clamp(24px,2.6vw,45px)/1.08 "Patrick Hand",cursive;text-align:center;color:#153650;padding-right:9%;pointer-events:none}
+#codeAccess:hover,#guestAccess:hover,#pairAccess:hover{transform:translateY(-3px)}
+#codeAccess:active,#guestAccess:active,#pairAccess:active{transform:translateY(3px)}
+@font-face{font-family:"Patrick Hand";src:url('angoli-patrick-hand.ttf');font-display:swap}
+.hotspot:focus-visible{outline:4px solid #163b58;outline-offset:5px}
+@media(prefers-reduced-motion:reduce){.hotspot{transition:none!important}}
 </style>
 </head>
 
@@ -196,31 +209,12 @@ body {
 
     <!-- IMMAGINE DELLA PAGINA DI ACCESSO -->
 
-    <img
-      id="landscape"
-      src="sfondo-accesso.png"
-      alt="ESPLORIA: SCEGLI SE ENTRARE CON UN CODICE O GIOCARE COME OSPITE"
-      draggable="false"
-    >
-
-    <img class="accessRepair" src="accesso-paesaggio-riparo.png" alt="" aria-hidden="true" draggable="false">
-    <img class="originalPiece originalBottom" src="sfondo-accesso.png" alt="" aria-hidden="true" draggable="false">
-    <img class="originalPiece originalLeft" src="sfondo-accesso.png" alt="" aria-hidden="true" draggable="false">
-    <img class="originalPiece originalRight" src="sfondo-accesso.png" alt="" aria-hidden="true" draggable="false">
-    <!-- TORNA INDIETRO -->
-
-    <a
-      id="back"
-      class="hotspot"
-      href="index.html"
-      aria-label="TORNA ALLA HOMEPAGE"
-    ></a>
-
-    <div class="choiceRow" aria-label="SCEGLI COME GIOCARE">
-      <button id="codeAccess" type="button" aria-label="HO UN CODICE"><img src="sfondo-accesso.png" alt="" draggable="false"></button>
-      <a id="guestAccess" href="mondo.html?modalita=ospite" aria-label="GIOCA COME OSPITE"><img src="sfondo-accesso.png" alt="" draggable="false"></a>
-      <a id="pairAccess" href="coppia.html" aria-label="GIOCA IN COPPIA"><img src="accesso-pulsante-coppia.png" alt="" draggable="false"></a>
-    </div>
+    <img id="landscape" src="sfondo-accesso-paesaggio-v5.png" alt="ESPLORIA — COME VUOI ENTRARE? Paesaggio con montagne, fiume e castello." draggable="false">
+    <a class="hotspot" id="back" href="index.html" aria-label="TORNA INDIETRO"></a>
+    <a class="hotspot" id="teacherAccess" href="insegnanti.html" aria-label="AREA INSEGNANTI"></a>
+    <button class="hotspot" id="codeAccess" type="button" aria-label="HO UN CODICE"><img class="choicePlate" src="accesso-targa-v5.png" alt=""><span class="choiceArt"><img src="accesso-mappa-v3.png" alt=""></span><span class="choiceText">HO UN<br>CODICE</span></button>
+    <a class="hotspot" id="guestAccess" href="mondo.html?modalita=ospite" aria-label="GIOCA COME OSPITE"><img class="choicePlate" src="accesso-targa-v5.png" alt=""><span class="choiceArt"><img src="accesso-zaino-v3.png" alt=""></span><span class="choiceText">GIOCA<br>COME OSPITE</span></a>
+    <a class="hotspot" id="pairAccess" href="coppia.html" aria-label="GIOCA IN COPPIA"><img class="choicePlate" src="accesso-targa-v5.png" alt=""><span class="choiceArt"><img src="accesso-coppia-v3.png" alt=""></span><span class="choiceText">GIOCA IN<br>COPPIA</span></a>
 
   </div>
 

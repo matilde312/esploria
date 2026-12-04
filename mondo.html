@@ -454,11 +454,7 @@ const places = {
 
   sfide: {
     title: "PADIGLIONE DELLE SFIDE",
-    text:
-      "DIETRO QUESTE PORTE TI ASPETTANO " +
-      "GIOCHI, MISTERI E PROVE " +
-      "SORPRENDENTI. " +
-      "ENTRA E COMINCIA LA TUA AVVENTURA!"
+    text: "STIAMO PREPARANDO NUOVE AVVENTURE! IL PADIGLIONE È TEMPORANEAMENTE CHIUSO. NEL FRATTEMPO PUOI ESPLORARE GLI ALTRI LUOGHI DI ESPLORIA."
   },
 
   profilo: {
@@ -526,10 +522,6 @@ document.querySelectorAll("button.place").forEach(button => {
       return;
     }
 
-    if (button.id === "sfide") {
-      window.location.href = "padiglione.html" + (new URLSearchParams(location.search).get("modalita") === "ospite" ? "?modalita=ospite" : "");
-      return;
-    }
 
     if (button.id === "porto") {
       window.location.href = "porto.html";
